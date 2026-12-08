@@ -1,11 +1,10 @@
-import sys
+import argparse
 
-def Dusty_Shed(fileName="input.txt"):
+def Dusty_Shed(filename="input.txt", least = False):
     idMap = {}
 
-    with open(fileName) as f:
+    with open(filename) as f:
         for line in f:
-            #print(line.strip())
             for line in f:
                 num = line.strip()
                 if num not in idMap:
@@ -13,10 +12,12 @@ def Dusty_Shed(fileName="input.txt"):
                 else:
                     idMap[num] = idMap[num] + 1
         f.close()
+    if least == False:
+        idMapSorted = dict(sorted(idMap.items(), key=lambda item: item[1], reverse=True))
+    else:
+        idMapSorted = dict(sorted(idMap.items(), key=lambda item: item[1]))
 
-    idMapDescending = dict(sorted(idMap.items(), key=lambda item: item[1], reverse=True))
-
-    firstThree = list(idMapDescending)[:3]
+    firstThree = list(idMapSorted)[:3]
     x=1
     for i in firstThree:
         x = x*int(i)
@@ -24,7 +25,16 @@ def Dusty_Shed(fileName="input.txt"):
     return(x)
 
 if __name__== "__main__":
-    if len(sys.argv) < 2:
-        Dusty_Shed()
+    parser = argparse.ArgumentParser(description='Advent of Code 2026 - Day 1')
+
+    parser.add_argument('filename')
+    parser.add_argument('-l','--least', 
+                        help='Signifies using the least three common IDs',
+                        action="store_true")
+
+    args = parser.parse_args()
+
+    if args.least:
+        Dusty_Shed(args.filename,True)
     else:
-        Dusty_Shed(sys.argv[1])
+        Dusty_Shed(args.filename)
