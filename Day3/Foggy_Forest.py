@@ -25,7 +25,10 @@ def Foggy_Forest(coordinates):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Advent of Code 2026 - Day 3")
     parser.add_argument('filename')
+    parser.add_argument('-r','--rotated')
     args = parser.parse_args()
+
+
 
     tree = "#"
     tree_coordinates = {}
